@@ -1,34 +1,59 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBB Trends</title><style>
-body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:8px;background:#fff}
-h1{text-align:center;background:#545353;color:#fff;border:4px solid goldenrod;border-radius:10px;padding:8px;margin:8px auto;max-width:420px}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBB Trends</title><meta name="theme-color" content="#0F172A"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172033;--border:#334155;--border-hi:#475569;
+--text:#F1F5F9;--text-2:#CBD5E1;--muted:#94A3B8;--accent:#F97316;--accent-soft:rgba(249,115,22,.15);--accent-text:#FDBA74}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:12px;background:var(--bg);color:var(--text);
+font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1{text-align:center;color:var(--text);font-size:30px;font-weight:800;letter-spacing:-.5px;margin:14px auto 18px}
+h1::after{content:"";display:block;width:56px;height:3px;background:var(--accent);border-radius:2px;margin:8px auto 0}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
-select,button{background:#DAA520;border:2px solid #000;border-radius:8px;padding:6px 10px;font-weight:bold;font-size:14px}
-button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
-.count{background:#DAA520;border:1px solid #000;border-radius:10px;padding:6px 12px}
-.note{font-size:12px;color:#555;margin:2px 0 6px}
-details{background:#fff;color:#000;border-radius:8px;margin:6px 0}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:.75rem 1rem;border:4px solid #DAA520;border-radius:8px;background:#fff;margin-bottom:4px}
+select,button{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;font-size:14px}
+select:hover,button:hover:not(:disabled){border-color:var(--accent)}
+select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer}button:disabled{opacity:.35;cursor:default}
+option{background:var(--surface);color:var(--text)}
+.count{background:var(--accent-soft);color:var(--accent-text);border:1px solid rgba(249,115,22,.35);border-radius:8px;padding:6px 12px;font-size:14px}
+.count b{color:var(--accent)}
+.note{font-size:12px;color:var(--muted);margin:2px 0 6px}
+details{border-radius:10px;margin:8px 0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:.8rem 1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);transition:border-color .15s}
+summary:hover{border-color:var(--border-hi)}
+details[open] summary{border-color:var(--accent);border-radius:10px 10px 0 0}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"\25B6";margin-right:4px;transition:transform .2s}
-details[open] summary::before{transform:rotate(90deg)}
+summary::before{content:"\25B6";color:var(--muted);font-size:12px;margin-right:4px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg);color:var(--accent)}
 .header-block{display:flex;flex-direction:column;margin-left:8px;min-width:0}
-.header-top{font-size:20px;font-weight:bold;line-height:1.3;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-bottom{font-size:14px;font-weight:bold;color:#333;line-height:1.3}
-.g{color:goldenrod}.p{color:#000}.p1{background:#009900}.p2{background:limegreen}.p3{background:lightgreen}.p4{background:#fff}.p5{background:gold}.p6{background:#FF6933}.p7{background:red}
-.result{font-size:13px;font-weight:bold;margin-top:4px}
-.chip{border-radius:6px;padding:1px 6px;color:#fff}.chip.win{background:#009900}.chip.loss{background:#c00}.chip.pending{background:#777}
-.team-logo{height:20px;vertical-align:middle}
-.trend-content{padding:.75rem 1rem;background:#000;color:#fff;border-radius:0 0 8px 8px}
-.trend-box{border:2px solid #DAA520;border-radius:8px;padding:4px;background:#000}
-.th0{text-align:center;margin-bottom:8px}
-.title-drop{font-size:20px;font-weight:bold;color:#DAA520;text-decoration:underline}
-.label-drop{font-size:14px;color:#fff;font-weight:bold;font-style:italic;margin-bottom:8px}.label-drop.f{margin-bottom:1px}
-.team-header{font-size:20px;display:flex;align-items:center;text-decoration:underline;margin:0 0 2px;color:#DAA520}
-.row{display:flex;justify-content:space-around;margin-bottom:2px}
-.grid{display:grid;grid-template-columns:auto auto;gap:14px;text-align:center}.it{font-style:italic}
-@media(max-width:600px){.header-top{font-size:12px}.header-top .team-logo{height:10px}.header-bottom{font-size:10px}.result{font-size:10px}
-.title-drop{font-size:10px}.label-drop{font-size:8px}.team-header{font-size:10px}.team-record{font-size:8px}.team-header .team-logo{height:1em}}
-</style><script src="data/logos.js?v=20261210092616"></script></head><body><h1>CBB Trends</h1><div class="bar"><select id="season"><option value="2026">2026-27 Season</option><option value="2025">2025-26 Season</option><option value="2024">2024-25 Season</option><option value="2023">2023-24 Season</option></select></div><div class="bar"><button id="prev">&larr; Earlier</button><select id="day"></select><button id="next">Later &rarr;</button></div><div class="bar"><select id="conf"><option>All Conferences</option><option>A10</option><option>ACC</option><option>AE</option><option>Amer</option><option>ASUN</option><option>B10</option><option>B12</option><option>BE</option><option>BSky</option><option>BSth</option><option>BW</option><option>CAA</option><option>CUSA</option><option>Horz</option><option>Ind</option><option>Ivy</option><option>MAAC</option><option>MAC</option><option>MEAC</option><option>MVC</option><option>MWC</option><option>NEC</option><option>OVC</option><option>P12</option><option>PL</option><option>SB</option><option>SC</option><option>SEC</option><option>Slnd</option><option>Sum</option><option>SWAC</option><option>WAC</option><option>WCC</option></select><span class="count">Games with a trend: <b id="n">0</b></span></div><div class="note">Records on each day count only completed regular-season games played before that day.</div><hr style="border:2px solid goldenrod"><div id="out"></div><script>const SEASONS=[{"y": 2026, "d": ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]}, {"y": 2025, "d": ["2025-12-04", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-01", "2026-01-02", "2026-01-03", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-01-31", "2026-02-01", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-07", "2026-02-08", "2026-02-09", "2026-02-10", "2026-02-12", "2026-02-13", "2026-02-14", "2026-02-15", "2026-02-16", "2026-02-19", "2026-02-21", "2026-02-22", "2026-02-23", "2026-02-27", "2026-02-28"]}, {"y": 2024, "d": ["2024-12-23", "2024-12-28", "2024-12-29", "2024-12-30", "2024-12-31", "2025-01-01", "2025-01-02", "2025-01-03", "2025-01-04", "2025-01-05", "2025-01-06", "2025-01-07", "2025-01-08", "2025-01-09", "2025-01-10", "2025-01-11", "2025-01-13", "2025-01-14", "2025-01-15", "2025-01-16", "2025-01-17", "2025-01-18", "2025-01-19", "2025-01-20", "2025-01-21", "2025-01-22", "2025-01-23", "2025-01-24", "2025-01-25", "2025-01-26", "2025-01-27", "2025-01-28", "2025-01-29", "2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-02-13", "2025-02-14", "2025-02-15", "2025-02-16", "2025-02-17", "2025-02-18", "2025-02-19", "2025-02-20", "2025-02-21", "2025-02-22", "2025-02-23", "2025-02-24", "2025-02-25", "2025-02-26", "2025-02-27", "2025-02-28", "2025-03-01", "2025-03-02", "2025-03-03", "2025-03-04", "2025-03-05", "2025-03-06", "2025-03-07", "2025-03-08", "2025-03-09", "2025-03-10", "2025-03-11"]}, {"y": 2023, "d": ["2023-12-17", "2023-12-18", "2023-12-19", "2023-12-20", "2023-12-21", "2023-12-22", "2023-12-23", "2023-12-24", "2023-12-27", "2023-12-28", "2023-12-29", "2023-12-30", "2023-12-31", "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-06", "2024-01-07", "2024-01-08", "2024-01-09", "2024-01-10", "2024-01-11", "2024-01-12", "2024-01-13", "2024-01-14", "2024-01-15", "2024-01-16", "2024-01-17", "2024-01-18", "2024-01-19", "2024-01-20", "2024-01-22", "2024-01-23", "2024-01-24", "2024-01-26", "2024-01-30", "2024-02-05", "2024-02-06"]}],V="20261210092616";
+.header-top{font-size:19px;font-weight:700;color:var(--text);line-height:1.35;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-bottom{font-size:13.5px;font-weight:500;color:var(--text-2);line-height:1.6;margin-top:2px}
+.g{color:var(--text);font-weight:700}
+.p{color:#0F172A;font-weight:700;white-space:nowrap;border-radius:4px;padding:0 5px;font-size:.92em}
+.p1{background:#22C55E}.p2{background:#4ADE80}.p3{background:#86EFAC}.p4{background:#334155;color:var(--text-2)}
+.p5{background:#FCD34D}.p6{background:#FB923C}.p7{background:#F87171}
+.result{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px}
+.chip{border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px;letter-spacing:.2px}
+.chip.win{background:rgba(34,197,94,.15);color:#4ADE80;border:1px solid rgba(34,197,94,.4)}
+.chip.loss{background:rgba(248,113,113,.15);color:#F87171;border:1px solid rgba(248,113,113,.4)}
+.chip.pending{background:#334155;color:var(--text-2);border:1px solid var(--border-hi)}
+.team-logo{height:22px;width:auto;vertical-align:middle;background:#fff;border-radius:4px;padding:1px;margin:0 6px 0 2px}
+.trend-content{padding:.9rem 1rem;background:var(--surface-2);color:var(--text);border:1px solid var(--accent);border-top:0;border-radius:0 0 10px 10px}
+.trend-box{border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--bg)}
+.th0{text-align:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.title-drop{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.label-drop{font-size:13.5px;color:var(--text-2);font-weight:500;font-style:italic;margin-bottom:8px}.label-drop.f{margin-bottom:2px}
+.team-header{font-size:17px;font-weight:700;display:flex;align-items:center;margin:0 0 8px;color:var(--text)}
+.row{display:flex;justify-content:space-around;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:auto auto;gap:6px 18px;text-align:center}
+.team-record{font-size:14px;color:var(--text-2);padding:2px 0}
+.it{font-style:italic;color:var(--muted)}
+@media(max-width:600px){body{padding:8px}h1{font-size:24px}
+select,button{font-size:13px;padding:6px 10px}
+summary{padding:.65rem .7rem}
+.header-top{font-size:12px}.header-top .team-logo{height:15px;margin:0 4px 0 1px}
+.header-bottom{font-size:11px;line-height:1.55}.result{font-size:11px}.chip{font-size:10.5px}
+.trend-content{padding:.6rem .5rem}.trend-box{padding:8px 4px}
+.title-drop{font-size:13px}.label-drop{font-size:11px}.team-header{font-size:12px}
+.team-record{font-size:10.5px}.grid{gap:4px 8px}.team-header .team-logo{height:1.2em}}
+</style><script src="data/logos.js?v=20261210172623"></script></head><body><h1>CBB Trends</h1><div class="bar"><select id="season"><option value="2026">2026-27 Season</option><option value="2025">2025-26 Season</option><option value="2024">2024-25 Season</option><option value="2023">2023-24 Season</option></select></div><div class="bar"><button id="prev">&larr; Earlier</button><select id="day"></select><button id="next">Later &rarr;</button></div><div class="bar"><select id="conf"><option>All Conferences</option><option>A10</option><option>ACC</option><option>AE</option><option>Amer</option><option>ASUN</option><option>B10</option><option>B12</option><option>BE</option><option>BSky</option><option>BSth</option><option>BW</option><option>CAA</option><option>CUSA</option><option>Horz</option><option>Ind</option><option>Ivy</option><option>MAAC</option><option>MAC</option><option>MEAC</option><option>MVC</option><option>MWC</option><option>NEC</option><option>OVC</option><option>P12</option><option>PL</option><option>SB</option><option>SC</option><option>SEC</option><option>Slnd</option><option>Sum</option><option>SWAC</option><option>WAC</option><option>WCC</option></select><span class="count">Games with a trend: <b id="n">0</b></span></div><div class="note">Records on each day count only completed regular-season games played before that day.</div><hr style="border:0;border-top:1px solid #334155;margin:12px 0"><div id="out"></div><script>const SEASONS=[{"y": 2026, "d": ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]}, {"y": 2025, "d": ["2025-12-04", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-01", "2026-01-02", "2026-01-03", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-01-31", "2026-02-01", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-07", "2026-02-08", "2026-02-09", "2026-02-10", "2026-02-12", "2026-02-13", "2026-02-14", "2026-02-15", "2026-02-16", "2026-02-19", "2026-02-21", "2026-02-22", "2026-02-23", "2026-02-27", "2026-02-28"]}, {"y": 2024, "d": ["2024-12-23", "2024-12-28", "2024-12-29", "2024-12-30", "2024-12-31", "2025-01-01", "2025-01-02", "2025-01-03", "2025-01-04", "2025-01-05", "2025-01-06", "2025-01-07", "2025-01-08", "2025-01-09", "2025-01-10", "2025-01-11", "2025-01-13", "2025-01-14", "2025-01-15", "2025-01-16", "2025-01-17", "2025-01-18", "2025-01-19", "2025-01-20", "2025-01-21", "2025-01-22", "2025-01-23", "2025-01-24", "2025-01-25", "2025-01-26", "2025-01-27", "2025-01-28", "2025-01-29", "2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-02-13", "2025-02-14", "2025-02-15", "2025-02-16", "2025-02-17", "2025-02-18", "2025-02-19", "2025-02-20", "2025-02-21", "2025-02-22", "2025-02-23", "2025-02-24", "2025-02-25", "2025-02-26", "2025-02-27", "2025-02-28", "2025-03-01", "2025-03-02", "2025-03-03", "2025-03-04", "2025-03-05", "2025-03-06", "2025-03-07", "2025-03-08", "2025-03-09", "2025-03-10", "2025-03-11"]}, {"y": 2023, "d": ["2023-12-17", "2023-12-18", "2023-12-19", "2023-12-20", "2023-12-21", "2023-12-22", "2023-12-23", "2023-12-24", "2023-12-27", "2023-12-28", "2023-12-29", "2023-12-30", "2023-12-31", "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-06", "2024-01-07", "2024-01-08", "2024-01-09", "2024-01-10", "2024-01-11", "2024-01-12", "2024-01-13", "2024-01-14", "2024-01-15", "2024-01-16", "2024-01-17", "2024-01-18", "2024-01-19", "2024-01-20", "2024-01-22", "2024-01-23", "2024-01-24", "2024-01-26", "2024-01-30", "2024-02-05", "2024-02-06"]}],V="20261210172623";
 const OF={};SEASONS.forEach(s=>s.d.forEach(d=>OF[d]=s.y));
 window.SD=window.SD||{};
 const $=i=>document.getElementById(i),seasonSel=$('season'),daySel=$('day'),conf=$('conf'),n=$('n'),
